@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String
+  email     String   @unique
+  password  String
+  img       String?
+  desc      String?
+  posts    Post[]
+  isVerified  Boolean @default(false)  
+  verifyToken String?
+  resetToken  String?
+}
+
+
+model Post {
+  id         Int      @id @default(autoincrement())
+  content    String
+  imageUrl   String?
+  videoUrl   String?
+  createdAt  DateTime @default(now())
+  userId     Int
+  username   String
+  img        String
+  user       User     @relation(fields: [userId], references: [id])
+
+}
+
+model JobPost {
+  id          Int     @id @default(autoincrement())
+  userId      Int
+  Company     String
+  userImage   String
+  jobTitle    String
+  desc        String
+  skill       String
+  experience  String
+  seat        Int
+  img         String?
+  createdAt  DateTime @default(now())
+}
+
+model Resume {
+  id Int @id @default(autoincrement())
+  Uploder_id Int
+  Uploader_username String
+  Uploader_img String
+  resume_url String
+  post_id   Int
+  createdAt DateTime @default(now())
+}
+
+model Networking {
+  id           Int    @id @default(autoincrement())
+  sender_id    Int
+  receiver_id  Int
+  username     String
+  img          String?
+  status       String
+}
+
+model  Conversation {
+  id Int @id @default(autoincrement())
+  user1Id Int
+  user2Id Int 
+  messages Message[]
+  createdAt DateTime @default(now())
+
+}
+model Message{
+  id  Int @id @default(autoincrement())
+  conversationId  Int
+  senderId Int
+  receiverId Int
+  text String
+  createdAt DateTime @default(now())
+
+  
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+
+// 1. The Conversation Model (Sidebar Metadata)
+model ChatBotConversation {
+  id        Int      @id @default(autoincrement())
+  user_id   Int   
+  title     String   
+  createdAt DateTime @default(now())
+  
+  // Relationship: One conversation has many messages
+  messages  ChatBotMessage[] 
+}
+
+
+model ChatBotMessage {
+  id                 Int      @id @default(autoincrement())
+  conversation_id    Int      
+  conversation       ChatBotConversation @relation(fields: [conversation_id], references: [id])
+  user_id            Int      
+  sender             String 
+  content            String   
+  createdAt          DateTime @default(now())
+}

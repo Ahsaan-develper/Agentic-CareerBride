@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Fade in (works fine) */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+/* Fade in + slide UP (instead of DOWN) */
+@keyframes animate_downward {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-downward {
+  animation:animate_downward 1s ease-in forwards;
+}
+@keyframes animate_upward {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-upward {
+  animation: animate_upward 1s ease-in forwards;
+}
+@keyframes move_left {
+  0%{
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+   100%{
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.move-left{
+  animation:  move_left 1s ease-out forwards;
+}
+@keyframes move_right {
+  0%{
+    opacity: 0;
+    transform: translateX(50px);
+  }
+   100%{
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.move-right{
+  animation:  move_right 1s ease-out forwards;
+}
+
+.move_text {
+    /* Set the animation properties: duration, timing, repetition, steps */
+    animation: typing 3s steps(32,End) infinite; 
+    
+    /* Hide the text that overflows past the current width */
+    overflow: hidden; 
+    
+    /* Ensure text stays on one line */
+    white-space: nowrap; 
+    
+    /* Optional: Add a blinking cursor effect */
+    border-right: 3px solid #1A3D64; 
+    
+    /* Set the initial width to 0 */
+    width: 50%;
+} 
+
+/* Keyframes for the Typing Animation (Animating Width) */
+@keyframes typing {
+    /* Start with zero width */
+    from {
+        width: 0%;
+    }
+
+   
+    to {
+       
+        width: 36%; 
+    }
+}
+
+/* Keyframes for the optional Blinking Cursor */
+
+
+
